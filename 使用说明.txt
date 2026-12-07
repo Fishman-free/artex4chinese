@@ -1,0 +1,44 @@
+ARTEX 渗透测试平台 — 使用说明（中文版）
+==========================================
+
+【启动方式】
+双击桌面上的「ARTEX」图标即可。
+它会自动：启动 Docker（如果没开）→ 启动 ARTEX 服务 → 打开桌面窗口。
+
+如果图标双击报错（快捷方式问题/乱码/此应用无法运行），
+多半是被其他软件（如 workbuddy）改写了快捷方式。
+重跑一次 ARTEX-original\fix-shortcut.ps1 即可修复
+（PowerShell 里执行：powershell -File fix-shortcut.ps1）。
+
+【地址】
+http://localhost:8877
+（8787 被你机器上另一个交易服务占用，ARTEX 改用 8877）
+
+【登录】
+无需登录，打开即用（桌面免密模式）。
+服务只绑定本机 127.0.0.1，局域网内其他设备访问不到。
+
+【语言】
+界面已是简体中文（自动跟随系统浏览器语言）。
+漏洞报告、智能体对话、摘要也已强制中文输出。
+
+【配置 LLM（必做）】
+首次使用前，进入「系统 → LLM」填入大模型 API Key：
+  - Anthropic（Claude）：填 ANTHROPIC_API_KEY
+  - OpenAI 兼容（DeepSeek / 通义 / 本地 Ollama 等）：
+    填 OPENAI_API_KEY + 自定义 Base URL
+没有 Key 时智能体无法工作（不会产生费用）。
+
+【停止服务】
+在 ARTEX-original 目录运行：
+  docker compose -f docker-compose.yml -f docker-compose.desktop.yml down
+
+【恢复密码登录（可选）】
+.env 里把 ARTEX_DISABLE_AUTH 和 NEXT_PUBLIC_DISABLE_AUTH 改为 0，
+然后重新执行一次重建命令：
+  docker compose -f docker-compose.yml -f docker-compose.desktop.yml build artex
+
+【法律提醒】
+仅可对你拥有或已获书面授权的目标进行测试。
+未授权扫描/入侵是违法行为。建议仅在本地靶场
+（如 OWASP Juice Shop、DVWA）练习。
